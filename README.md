@@ -11,7 +11,7 @@ Exports every structural column in a Revit model to a formatted Excel report in 
 
 ![One click in Revit: the report opens in Excel with one row per structural column](evidence/screenshots/columns-demo.gif)
 
-**[▶ Watch the 40-second walkthrough on YouTube](https://youtu.be/WMfJdvUZ5S4)**: the ribbon button, choosing the folder, the export, the Excel report and the built-in guards.
+**[▶ Watch the 42-second walkthrough on YouTube](https://youtu.be/WMfJdvUZ5S4)**: the ribbon button, choosing the folder, the export, the Excel report and the built-in guards.
 
 **[Read the full case study](https://ahmed20abozaid24-sudo.github.io/columns-report/)** on the portfolio website.
 
