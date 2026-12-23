@@ -13,7 +13,7 @@ Exports every structural column in a Revit model to a formatted Excel report in 
 
 **[▶ Watch the 42-second walkthrough on YouTube](https://youtu.be/WMfJdvUZ5S4)**: the ribbon button, choosing the folder, the export, the Excel report and the built-in guards.
 
-**[Read the full case study](https://ahmed20abozaid24-sudo.github.io/columns-report/)** on the portfolio website.
+**[Read the full case study](https://ahmed-abozaid-aec.github.io/columns-report/)** on the portfolio website.
 
 *Short version: [21-second demo clip](evidence/demo/columns-demo.mp4).*
 
@@ -112,4 +112,4 @@ From the demo report:
 
 ---
 
-[Ahmed Abozaid](https://github.com/ahmed20abozaid24-sudo) · BIM Developer · [Portfolio](https://ahmed20abozaid24-sudo.github.io/) · Project documentation only. Source code is not included.
+[Ahmed Abozaid](https://github.com/ahmed-abozaid-aec) · BIM Developer · [Portfolio](https://ahmed-abozaid-aec.github.io/) · Project documentation only. Source code is not included.
