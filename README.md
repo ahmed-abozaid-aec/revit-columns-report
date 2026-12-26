@@ -24,7 +24,7 @@ Column locations, levels, heights and volumes are often needed in Excel for chec
 ## What it does
 
 - Collects every structural column of the active model, sorted by element ID.
-- Writes one row per column with 11 fields, converted to metres and cubic metres.
+- Writes one row per column with 11 fields, converted to meters and cubic meters.
 - Uses the project location for the coordinates, so Easting and Northing match the site.
 - Saves a timestamped `.xlsx` to the chosen folder and opens it.
 - Reads the model only. Nothing in Revit is changed.
@@ -66,7 +66,7 @@ From the demo report:
 |---|---|---|
 | Type | `UC356x368x129` | `900x900mm` |
 | Base | Level 1, offset 0.000 m | T.o.footing, offset −0.700 m |
-| Top | Parpet, offset 0.000 m | Level 1, offset 0.000 m |
+| Top | `Parpet` (the level name as typed in the model), offset 0.000 m | Level 1, offset 0.000 m |
 | Height | 15.418 m | 3.570 m |
 | Volume | 0.250 m³ | 1.020 to 2.795 m³ |
 
@@ -95,13 +95,19 @@ From the demo report:
 ## How it is built
 
 - Separate services for collecting the columns, reading parameters, converting units and writing the file.
-- **Location fallback:** the location point, then the midpoint of the location curve (for slanted columns), then the centre of the bounding box.
+- **Location fallback:** the location point, then the midpoint of the location curve (for slanted columns), then the center of the bounding box.
 - **Height fallback:** the height parameter, then "Unconnected Height", then the top and base levels with their offsets, then the bounding box.
 - **Excel is not needed to create the file:** the `.xlsx` package (ZIP and XML parts) is written directly, with styles, number formats, column widths, a frozen pane, an AutoFilter and page setup.
 
 ## Revit API used
 
 `FilteredElementCollector` with `OST_StructuralColumns`, `FamilyInstance` and `FamilySymbol`, built-in parameters (base and top level and offset, height, computed volume), `LocationPoint` and `LocationCurve`, `ProjectLocation.GetProjectPosition`, bounding boxes, and an `IExternalApplication` ribbon tab.
+
+## How it is checked
+
+- **Counted against the model:** the demo model has 86 structural columns from 2 families, 43 steel and 43 concrete. All 86 are in the report, rows 2 to 87, sorted by element ID.
+- **Values read row by row:** the steel columns run from Level 1 to the roof level, 15.418 m high and 0.250 m³ each; the concrete columns are 3.570 m high, or 4.970 m for the two on a deeper footing.
+- **Read-only:** the command starts no transaction, so it cannot change the model.
 
 ## Limits
 
